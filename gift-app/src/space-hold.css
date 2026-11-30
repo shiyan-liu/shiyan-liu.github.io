@@ -20,6 +20,15 @@ body { margin: 0; }
   text-wrap: balance;
   font: 500 clamp(24px, 4vw, 39px)/1.65 'Songti SC', 'Noto Serif SC', 'Microsoft YaHei', serif;
 }
+.space-hold-signoff {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  margin-top: clamp(24px, 5vw, 44px);
+  color: #765762;
+  font: 500 clamp(16px, 2vw, 19px)/1.5 'Songti SC', 'Noto Serif SC', serif;
+}
+.space-hold-signoff time { font-size: .83em; }
 .space-hold-form {
   display: grid;
   gap: 10px;

@@ -39,7 +39,13 @@ function SpaceHold() {
 
   return <main className="space-hold">
     {access === 'checking' && <p role="status">正在打开小空间…</p>}
-    {access === 'inside' && <h1 className="space-hold-message">看到这句话的时候，来找我吧，我们慢慢说。</h1>}
+    {access === 'inside' && <article>
+      <h1 className="space-hold-message">看到这句话的时候，来找我吧，我们慢慢说。</h1>
+      <footer className="space-hold-signoff">
+        <span>男朋友</span>
+        <time dateTime="2026-11-30">2026 年 11 月 30 日</time>
+      </footer>
+    </article>}
     {access === 'locked' && <form className="space-hold-form" onSubmit={unlock}>
       <h1>小空间</h1>
       <label htmlFor="space-code">我们的小暗号</label>
