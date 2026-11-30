@@ -9,7 +9,7 @@ const output = resolve(root, '../zz/gift');
 await rm(output, { recursive: true, force: true });
 await mkdir(resolve(output, 'assets'), { recursive: true });
 await build({
-  entryPoints: [resolve(root, 'src/main.tsx')],
+  entryPoints: [resolve(root, 'src/space-hold.tsx')],
   outdir: resolve(output, 'assets'),
   entryNames: 'app',
   bundle: true,
@@ -24,13 +24,12 @@ const template = await readFile(resolve(root, 'index.html'), 'utf8');
 const version = async name => createHash('sha256').update(await readFile(resolve(output, 'assets', name))).digest('hex').slice(0, 12);
 const cssVersion = await version('app.css');
 const jsVersion = await version('app.js');
-const html = template.replace('<script type="module" src="/src/main.tsx"></script>', `<link rel="stylesheet" href="/zz/gift/assets/app.css?v=${cssVersion}"><script type="module" src="/zz/gift/assets/app.js?v=${jsVersion}"></script>`);
-if (html === template) throw new Error('Gift HTML entry point not found');
-await writeFile(resolve(output, 'index.html'), html);
-for(const [path,title] of [['../zz/words','默契猜词'],['../zz/mood','宝宝心情充电站'],['../zz/snacks','给你的零食小柜'],['../zz','zz的小空间'],['../zz/letter','给你的一封信'],['../zz/promise','关于彼此偏爱的约定'],['../zz/kitchen','我们的小厨房'],['../zz/anniversary','送给你的百日礼物']]){
-const pageOutput=resolve(root,path);
-await mkdir(pageOutput,{recursive:true});
-await writeFile(resolve(pageOutput,'index.html'),`<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="/zz/gift/config.js"></script><title>${title}</title></head><body><div id="root"></div><link rel="stylesheet" href="/zz/gift/assets/app.css?v=${cssVersion}"><script type="module" src="/zz/gift/assets/app.js?v=${jsVersion}"></script></body></html>`);
+const html = template.replace('<script type="module" src="/src/space-hold.tsx"></script>', `<link rel="stylesheet" href="/zz/gift/assets/app.css?v=${cssVersion}"><script type="module" src="/zz/gift/assets/app.js?v=${jsVersion}"></script>`);
+if (html === template) throw new Error('Space HTML entry point not found');
+for (const path of ['../zz', '../zz/gift', '../zz/words', '../zz/mood', '../zz/snacks', '../zz/letter', '../zz/promise', '../zz/kitchen', '../zz/anniversary', '../gift']) {
+  const pageOutput = resolve(root, path);
+  await mkdir(pageOutput, {recursive: true});
+  await writeFile(resolve(pageOutput, 'index.html'), html);
 }
 await copyFile(resolve(root, 'public/config.js'), resolve(output, 'config.js'));
 await cp(resolve(root,'public/audio'),resolve(root,'../zz/audio'),{recursive:true});
